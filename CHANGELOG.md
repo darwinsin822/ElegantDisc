@@ -1,4 +1,13 @@
-# Changelog
+# Elegant Disc
+
+## 1.0.0 · 2026-12-25
+
+- Nueva aplicación Android basada en Elegant v14.0.7, con tema obsidiana y violeta.
+- La pestaña Descargas sustituye a Música local. Se retiran el escáner de archivos, los permisos de lectura de música y la exportación de canciones.
+- Las transferencias se cifran por bloques con AES-256-GCM y una clave de Android Keystore. La reproducción sin conexión autentica cada bloque al leerlo.
+- El actualizador apunta a darwinsin822/ElegantDisc.
+
+## Historial de Elegant
 
 Todos los cambios relevantes de **Elegant** se documentan en este archivo siguiendo el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 

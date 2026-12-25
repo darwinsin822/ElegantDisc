@@ -45,7 +45,7 @@ enum class AudioPathMode(
     HI_RES_DIRECT(
         badgeText = "HI-RES DIRECT",
         shortTag = "Hi-Res Direct",
-        accentColor = Color(0xFFE8C882),
+        accentColor = Color(0xFFC4B5FD),
         explanation = "Salida de alta precisión de 24/32-bit hacia el dispositivo",
     ),
     ORIGINAL_QUALITY(

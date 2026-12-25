@@ -147,7 +147,7 @@ object AboutContributors {
             name = "Darwin",
             role = AboutContributorRole.CREATOR,
             githubHandle = "darwinsin822",
-            websiteUrl = "https://github.com/darwinsin822/Elegant",
+            websiteUrl = "https://github.com/darwinsin822/ElegantDisc",
             avatarShape = AboutAvatarShape.COOKIE_9_SIDED,
         )
 
@@ -172,11 +172,11 @@ data class AboutCommunityLink(
 
 val aboutCommunityLinks: List<AboutCommunityLink> =
     listOf(
-        AboutCommunityLink(AboutCommunityLinkKind.REPOSITORY, "https://github.com/darwinsin822/Elegant"),
+        AboutCommunityLink(AboutCommunityLinkKind.REPOSITORY, "https://github.com/darwinsin822/ElegantDisc"),
     )
 
 val aboutLicenseLink: AboutCommunityLink =
-    AboutCommunityLink(AboutCommunityLinkKind.LICENSE, "https://github.com/darwinsin822/Elegant/blob/main/LICENSE")
+    AboutCommunityLink(AboutCommunityLinkKind.LICENSE, "https://github.com/darwinsin822/ElegantDisc/blob/main/LICENSE")
 
 data class AboutScreenText(
     val title: String,

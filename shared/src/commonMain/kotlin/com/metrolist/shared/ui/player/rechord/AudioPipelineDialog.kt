@@ -61,8 +61,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 
-private val PipelineGold = Color(0xFFE8C882)
-private val PipelineGoldGlow = Color(0xFFFFE7AD)
+private val PipelineLavender = Color(0xFFC4B5FD)
+private val PipelineLavenderGlow = Color(0xFFFFE7AD)
 private val PipelineSurface = Color(0xFF0D0E12)
 private val PipelineCard = Color(0xFF16181F)
 
@@ -77,7 +77,7 @@ fun AudioPipelineDialog(
     onDismiss: () -> Unit,
 ) {
     val scoreColor = when {
-        info.fidelityScore >= 90 -> PipelineGold
+        info.fidelityScore >= 90 -> PipelineLavender
         info.fidelityScore >= 70 -> Color(0xFFFFD166)
         else -> Color(0xFFFF8C69)
     }
@@ -287,7 +287,7 @@ private fun FidelityScoreCard(
                     // Crisp glowing active arc
                     drawArc(
                         brush = Brush.sweepGradient(
-                            colors = listOf(accentColor, PipelineGoldGlow, accentColor),
+                            colors = listOf(accentColor, PipelineLavenderGlow, accentColor),
                         ),
                         startAngle = 135f,
                         sweepAngle = 270f * sweepFraction,
@@ -394,10 +394,10 @@ private fun PipelineStageRow(
                 modifier = Modifier
                     .size(34.dp)
                     .clip(CircleShape)
-                    .background(PipelineGold.copy(alpha = 0.10f))
+                    .background(PipelineLavender.copy(alpha = 0.10f))
                     .border(
                         width = 1.dp,
-                        color = PipelineGold.copy(alpha = 0.35f),
+                        color = PipelineLavender.copy(alpha = 0.35f),
                         shape = CircleShape,
                     ),
                 contentAlignment = Alignment.Center,
@@ -405,7 +405,7 @@ private fun PipelineStageRow(
                 Icon(
                     imageVector = icon,
                     contentDescription = title,
-                    tint = PipelineGold,
+                    tint = PipelineLavender,
                     modifier = Modifier.size(17.dp),
                 )
             }
@@ -419,7 +419,7 @@ private fun PipelineStageRow(
                 ) {
                     val x = size.width / 2f
                     drawLine(
-                        color = PipelineGold.copy(alpha = 0.22f),
+                        color = PipelineLavender.copy(alpha = 0.22f),
                         start = Offset(x, 0f),
                         end = Offset(x, size.height),
                         strokeWidth = 2.dp.toPx(),
@@ -428,7 +428,7 @@ private fun PipelineStageRow(
                     val pulseY = size.height * pulseProgress
                     drawCircle(
                         brush = Brush.radialGradient(
-                            colors = listOf(Color.White, PipelineGoldGlow.copy(alpha = 0.65f), Color.Transparent),
+                            colors = listOf(Color.White, PipelineLavenderGlow.copy(alpha = 0.65f), Color.Transparent),
                             center = Offset(x, pulseY),
                             radius = 12f,
                         ),
@@ -449,7 +449,7 @@ private fun PipelineStageRow(
         ) {
             Text(
                 text = title,
-                color = PipelineGold.copy(alpha = 0.80f),
+                color = PipelineLavender.copy(alpha = 0.80f),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 1.1.sp,

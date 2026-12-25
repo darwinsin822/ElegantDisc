@@ -42,8 +42,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.downloads
 import com.metrolist.shared.generated.resources.filter_library
-import com.metrolist.shared.generated.resources.filter_local
 import com.metrolist.shared.generated.resources.home
 import com.metrolist.shared.generated.resources.listen_together
 import com.metrolist.shared.generated.resources.menu_history
@@ -78,7 +78,7 @@ val Screen.labelRes: StringResource?
         when (this) {
             Screen.Home -> Res.string.home
             Screen.Library -> Res.string.filter_library
-            Screen.LocalMusic -> Res.string.filter_local
+            Screen.AutoPlaylist("downloaded") -> Res.string.downloads
             Screen.Search -> Res.string.search
             Screen.EasterEgg -> Res.string.mysterious_fourth_tab
             Screen.Settings -> Res.string.settings
@@ -93,7 +93,7 @@ val Screen.icon: ImageVector?
         when (this) {
             Screen.Home -> MetrolistIcons.Outlined.Home
             Screen.Library -> MetrolistIcons.Outlined.LibraryMusic
-            Screen.LocalMusic -> MetrolistIcons.Outlined.Folder
+            Screen.AutoPlaylist("downloaded") -> MetrolistIcons.Outlined.Download
             Screen.Search -> MetrolistIcons.Outlined.Search
             Screen.Settings -> MetrolistIcons.Outlined.Settings
             Screen.History -> MetrolistIcons.Outlined.History
@@ -107,7 +107,7 @@ val Screen.iconFilled: ImageVector?
         when (this) {
             Screen.Home -> MetrolistIcons.Filled.Home
             Screen.Library -> MetrolistIcons.Filled.LibraryMusic
-            Screen.LocalMusic -> MetrolistIcons.Filled.Folder
+            Screen.AutoPlaylist("downloaded") -> MetrolistIcons.Filled.Download
             Screen.Search -> MetrolistIcons.Filled.Search
             Screen.EasterEgg -> MetrolistIcons.Filled.QuestionMark
             Screen.Settings -> MetrolistIcons.Filled.Settings
@@ -265,7 +265,7 @@ private fun floatingNavigationItems(): List<Screen> =
     buildList {
         if (Settings.shared.showBottomNavHome) add(Screen.Home)
         if (Settings.shared.showBottomNavLibrary) add(Screen.Library)
-        if (Settings.shared.showBottomNavLocalMusic) add(Screen.LocalMusic)
+        if (Settings.shared.showBottomNavDownloads) add(Screen.AutoPlaylist("downloaded"))
         if (Settings.shared.showBottomNavSearch) add(Screen.Search)
         if (isEmpty()) add(Screen.EasterEgg)
     }
@@ -275,7 +275,7 @@ private fun visibleNavigationItems(): List<Screen> =
         if (Settings.shared.showBottomNavHome) add(Screen.Home)
         if (Settings.shared.showBottomNavSearch) add(Screen.Search)
         if (Settings.shared.showBottomNavLibrary) add(Screen.Library)
-        if (Settings.shared.showBottomNavLocalMusic) add(Screen.LocalMusic)
+        if (Settings.shared.showBottomNavDownloads) add(Screen.AutoPlaylist("downloaded"))
         if (isEmpty()) add(Screen.EasterEgg)
     }
 

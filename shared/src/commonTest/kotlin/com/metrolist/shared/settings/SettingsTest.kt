@@ -387,7 +387,7 @@ class SettingsTest {
             val backing = MapSettings("themeMode" to ordinal, "musicVideoQuality" to ordinal)
             val settings = Settings(backing)
 
-            assertEquals(ThemeMode.AUTO, settings.themeMode)
+            assertEquals(ThemeMode.DARK, settings.themeMode)
             assertEquals(MusicVideoQuality.AUTO, settings.musicVideoQuality)
             assertEquals(ordinal, backing.getIntOrNull("themeMode"))
             assertEquals(ordinal, backing.getIntOrNull("musicVideoQuality"))

@@ -445,7 +445,7 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 ) { settings.swipeSensitivity = it }
             }
             group("tabs", stringResource(Res.string.appearance_navigation_tabs)) {
-                val showLocalTab = host.platform == SettingsPlatform.ANDROID && settings.showBottomNavLocalMusic
+                val showLocalTab = host.platform == SettingsPlatform.ANDROID && settings.showBottomNavDownloads
                 switch(
                     id = "showHomeTab",
                     title = stringResource(Res.string.appearance_show_home_tab),
@@ -475,12 +475,11 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 }
                 if (host.platform == SettingsPlatform.ANDROID) {
                     switch(
-                        id = "showLocalMusicTab",
-                        title = stringResource(Res.string.appearance_show_local_music_tab),
-                        description = stringResource(Res.string.settings_bottom_nav_local_music),
-                        checked = settings.showBottomNavLocalMusic,
+                        id = "showDownloadsTab",
+                        title = stringResource(Res.string.downloads),
+                        checked = settings.showBottomNavDownloads,
                     ) {
-                        settings.showBottomNavLocalMusic = it
+                        settings.showBottomNavDownloads = it
                         settings.defaultOpenTab =
                             normalizeDefaultOpenTab(settings.defaultOpenTab, settings.showBottomNavHome, settings.showBottomNavSearch, settings.showBottomNavLibrary, it)
                     }
@@ -499,8 +498,8 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                             add(SettingsChoice("ALBUMS", stringResource(Res.string.albums)))
                             add(SettingsChoice("PLAYLISTS", stringResource(Res.string.playlists)))
                         }
-                        if (host.platform == SettingsPlatform.ANDROID && settings.showBottomNavLocalMusic) {
-                            add(SettingsChoice("LOCAL_MUSIC", stringResource(Res.string.filter_local)))
+                        if (host.platform == SettingsPlatform.ANDROID && settings.showBottomNavDownloads) {
+                            add(SettingsChoice("DOWNLOADS", stringResource(Res.string.downloads)))
                         }
                         if (isEmpty()) add(SettingsChoice("MYSTERIOUS", stringResource(Res.string.mysterious_fourth_tab)))
                     }

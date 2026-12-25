@@ -129,11 +129,11 @@ data class ReChordPalette(
 ) {
     companion object {
         fun fromSeed(seedColor: Color): ReChordPalette {
-            val obsidianBase = Color(0xFF090A0D)
-            val champagneGold = Color(0xFFE8C882)
+            val obsidianBase = Color(0xFF09090B)
+            val discLavender = Color(0xFFC4B5FD)
             val safeSeed =
                 if (seedColor == Color.Unspecified || seedColor.alpha < 0.1f) {
-                    champagneGold
+                    discLavender
                 } else {
                     seedColor
                 }
@@ -141,16 +141,16 @@ data class ReChordPalette(
             val deepBg = lerp(obsidianBase, safeSeed, 0.44f)
             val bottomBg = lerp(obsidianBase, safeSeed, 0.18f)
             val buttonFill = lerp(Color(0xFF1A1B20), safeSeed, 0.28f).copy(alpha = 0.86f)
-            val accent = lerp(safeSeed, champagneGold, 0.52f)
-            val accentSoft = lerp(safeSeed, Color(0xFFF3E2B8), 0.38f)
+            val accent = lerp(safeSeed, discLavender, 0.52f)
+            val accentSoft = lerp(safeSeed, Color(0xFFEDE9FE), 0.38f)
             return ReChordPalette(
                 backgroundTop = deepBg,
                 backgroundBottom = bottomBg,
                 surfaceButton = buttonFill,
                 accent = accent,
                 accentSoft = accentSoft,
-                onBackground = Color(0xFFF7F2E8),
-                onBackgroundMuted = Color(0xFFF7F2E8).copy(alpha = 0.64f),
+                onBackground = Color(0xFFFAFAFA),
+                onBackgroundMuted = Color(0xFFFAFAFA).copy(alpha = 0.64f),
                 posterTintOverlay = lerp(Color(0xFF121216), safeSeed, 0.42f),
             )
         }

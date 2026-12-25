@@ -119,12 +119,12 @@ fun ElegantNowPlayingScreen(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFF090A0D))
+            .background(Color(0xFF09090B))
             .background(
                 Brush.verticalGradient(
                     0.0f to bgTop.copy(alpha = 1f),
                     0.55f to bgBottom.copy(alpha = 1f),
-                    1.0f to Color(0xFF090A0D),
+                    1.0f to Color(0xFF09090B),
                 ),
             ),
     ) {

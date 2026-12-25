@@ -80,7 +80,7 @@ fun ReChordVinylTurntable(
     isPictureDisc: Boolean,
     finish: VinylDiscFinish,
     modifier: Modifier = Modifier,
-    seedColor: Color = Color(0xFFE8C882),
+    seedColor: Color = Color(0xFFC4B5FD),
     studioConfig: VinylStudioConfig = VinylStudioConfig(),
     currentProgress: Float = 0f,
     onScrub: ((Float) -> Unit)? = null,

@@ -14,7 +14,6 @@ package com.metrolist.android.di
 
 import coil3.ImageLoader
 import coil3.imageLoader
-import com.metrolist.android.local.scanner.LocalMediaScanner
 import com.metrolist.android.playback.AudioCacheManager
 import com.metrolist.android.playback.ExoPlaybackBenchmarkPlayer
 import com.metrolist.android.playback.PlayerConnection
@@ -23,7 +22,6 @@ import com.metrolist.android.radio.RadioBrowserApi
 import com.metrolist.android.radio.RadioPlaylistParser
 import com.metrolist.android.radio.RadioRepository
 import com.metrolist.android.radio.model.isRadioSongId
-import com.metrolist.shared.youtube.playback.PlaybackResource
 import com.metrolist.android.widget.MetrolistWidgetManager
 import com.metrolist.android.widget.PlaylistWidgetManager
 import com.metrolist.innertubex.InnerTube
@@ -44,6 +42,7 @@ import com.metrolist.shared.youtube.benchmark.PlaybackBenchmarkRunner
 import com.metrolist.shared.youtube.logging.MetrolistInnerTubeLogger
 import com.metrolist.shared.youtube.playback.DefaultStreamResolver
 import com.metrolist.shared.youtube.playback.LocalAudioSource
+import com.metrolist.shared.youtube.playback.PlaybackResource
 import com.metrolist.shared.youtube.strategy.ClientHealthTracker
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -78,25 +77,7 @@ val appModule =
 
         single<LocalAudioSource> {
             LocalAudioSource { id, song ->
-                val localUri =
-                    song
-                        ?.takeIf { it.isLocal && !it.endpointParams.isNullOrBlank() }
-                        ?.endpointParams
-                        ?: id.takeIf { it.startsWith("local_") }?.let { LocalMediaScanner.findTrackBySongId(it)?.contentUriString }
-                if (!localUri.isNullOrBlank()) {
-                    PlaybackResource(
-                        videoId = id,
-                        url = localUri,
-                        headers = emptyMap(),
-                        loudnessDb = null,
-                        expiresAt = null,
-                        contentLengthBytes = null,
-                        clientName = "local",
-                        profileId = "local_media",
-                        requireBoundedRange = false,
-                        allowPlaybackTrackingFallback = false,
-                    )
-                } else if (isRadioSongId(id)) {
+                if (isRadioSongId(id)) {
                     val radioRepo = get<RadioRepository>()
                     val radioApi = get<RadioBrowserApi>()
                     val station = radioRepo.findStationBySongId(id)

@@ -175,7 +175,6 @@ import com.metrolist.android.MainActivity
 import com.metrolist.android.deviceconnect.AndroidDeviceConnect
 import com.metrolist.android.extensions.findActivity
 import com.metrolist.android.listentogether.AndroidListenTogetherManager
-import com.metrolist.android.local.ui.LocalMusicScreen
 import com.metrolist.android.locale.AppLocale
 import com.metrolist.android.playback.AndroidPlaybackController
 import com.metrolist.android.playback.ListenTogetherPlaybackRequest
@@ -274,7 +273,6 @@ import com.metrolist.shared.generated.resources.devtools_title
 import com.metrolist.shared.generated.resources.downloads
 import com.metrolist.shared.generated.resources.error
 import com.metrolist.shared.generated.resources.filter_library
-import com.metrolist.shared.generated.resources.filter_local
 import com.metrolist.shared.generated.resources.home
 import com.metrolist.shared.generated.resources.lastfm_session_expired_description
 import com.metrolist.shared.generated.resources.lastfm_session_expired_title
@@ -501,7 +499,8 @@ fun MetrolistApp(
             onRejectPairing = AndroidDeviceConnect.manager::rejectPairing,
         )
         val initialStartRoute = remember { resolveAndPersistStartupScreen() }
-        val topLevelRoutes = remember { setOf(Screen.Home, Screen.Search, Screen.Library, Screen.LocalMusic, Screen.EasterEgg) }
+        val topLevelRoutes =
+            remember { setOf(Screen.Home, Screen.Search, Screen.Library, Screen.AutoPlaylist("downloaded"), Screen.EasterEgg) }
         val navigationState =
             key(navigationSaveKey) {
                 rememberNavigationState(
@@ -828,7 +827,7 @@ fun MetrolistApp(
         val immersiveContent = remember { mutableStateOf(false) }
         val shouldRenderMiniPlayer = shouldShowMiniPlayer && !shouldHideMiniPlayerForIme
 
-        val topLevelScreens = remember { setOf(Screen.Home, Screen.Library, Screen.LocalMusic, Screen.EasterEgg) }
+        val topLevelScreens = remember { setOf(Screen.Home, Screen.Library, Screen.AutoPlaylist("downloaded"), Screen.EasterEgg) }
         val shouldShowTopBar =
             navigationState.topLevelRoute in topLevelScreens && currentRoute in topLevelScreens
 
@@ -1510,8 +1509,8 @@ fun MetrolistApp(
                                                                     stringResource(Res.string.filter_library)
                                                                 }
 
-                                                                Screen.LocalMusic -> {
-                                                                    stringResource(Res.string.filter_local)
+                                                                Screen.AutoPlaylist("downloaded") -> {
+                                                                    stringResource(Res.string.downloads)
                                                                 }
 
                                                                 Screen.EasterEgg -> {
@@ -2459,7 +2458,7 @@ fun resolveAndPersistStartupScreen(): Screen {
                 when (defaultOpenTabRoot(Settings.shared.defaultOpenTab)) {
                     "SEARCH" -> Screen.Search
                     "LIBRARY" -> Screen.Library
-                    "LOCAL_MUSIC" -> Screen.LocalMusic
+                    "DOWNLOADS" -> Screen.AutoPlaylist("downloaded")
                     else -> Screen.Home
                 }
             }
@@ -2470,7 +2469,7 @@ fun resolveAndPersistStartupScreen(): Screen {
 
 fun NavKey.isVisibleNavigationScreen(): Boolean =
     when (this) {
-        Screen.Home, Screen.Search, Screen.Library, Screen.LocalMusic, Screen.EasterEgg -> true
+        Screen.Home, Screen.Search, Screen.Library, Screen.AutoPlaylist("downloaded"), Screen.EasterEgg -> true
         else -> false
     }
 
@@ -2579,12 +2578,6 @@ fun getEntryProvider(
                 initialQuery = pendingSearchQuery(),
                 onInitialQueryConsumed = onSearchQueryConsumed,
                 onSearchResultsVisible = onSearchResultsVisible,
-            )
-        }
-
-        entry<Screen.LocalMusic>(metadata = navTabMetadata) {
-            LocalMusicScreen(
-                floatingActionsBottomInset = floatingActionsBottomInset,
             )
         }
 

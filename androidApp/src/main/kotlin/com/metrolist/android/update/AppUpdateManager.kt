@@ -77,10 +77,8 @@ data class GitHubRelease(
             val preferredNames =
                 PREFERRED_APK_NAMES +
                     listOf(
-                        "Elegant-android-$version.apk",
-                        "Elegant-android-$version-universal.apk",
-                        "metrolist-android-$version.apk",
-                        "metrolist-android-$version-universal.apk",
+                        "ElegantDisc-android-$version.apk",
+                        "ElegantDisc-android-$version-universal.apk",
                     )
             return preferredNames.firstNotNullOfOrNull { preferred ->
                 candidates.singleOrNull { it.name.equals(preferred, ignoreCase = true) }
@@ -131,7 +129,7 @@ enum class UpdateFailure { CHECK, NO_APK, DOWNLOAD, DIGEST, INSTALL }
 
 object AppUpdateManager {
     const val CHANNEL_ID = "updates"
-    private const val RELEASES_URL = "https://api.github.com/repos/darwinsin822/Elegant/releases?per_page=50"
+    private const val RELEASES_URL = "https://api.github.com/repos/darwinsin822/ElegantDisc/releases?per_page=50"
     private const val NOTIFICATION_ID = 1400
     private const val MAX_APK_BYTES = 512L * 1024 * 1024
     private const val MIN_FREE_SPACE_BYTES = 16L * 1024 * 1024
@@ -249,7 +247,7 @@ object AppUpdateManager {
                             .url(RELEASES_URL)
                             .header("Accept", "application/vnd.github+json")
                             .header("X-GitHub-Api-Version", "2022-11-28")
-                            .header("User-Agent", "Elegant/${BuildConfig.VERSION_NAME}")
+                            .header("User-Agent", "ElegantDisc/${BuildConfig.VERSION_NAME}")
                             .build()
                     val allReleases =
                         client.newCall(request).execute().use { response ->
@@ -310,13 +308,13 @@ object AppUpdateManager {
                 check(asset.size in 1..MAX_APK_BYTES) { "Invalid update size" }
                 val updateDir = File(context.cacheDir, "updates").apply { mkdirs() }
                 updateDir.listFiles()?.forEach(File::delete)
-                val partial = File(updateDir, "Elegant-${release.version}.apk.part")
-                val output = File(updateDir, "Elegant-${release.version}.apk")
+                val partial = File(updateDir, "ElegantDisc-${release.version}.apk.part")
+                val output = File(updateDir, "ElegantDisc-${release.version}.apk")
                 val request =
                     Request
                         .Builder()
                         .url(asset.downloadUrl)
-                        .header("User-Agent", "Elegant/${BuildConfig.VERSION_NAME}")
+                        .header("User-Agent", "ElegantDisc/${BuildConfig.VERSION_NAME}")
                         .build()
                 var downloaded = 0L
                 val call = client.newCall(request).also { activeDownload = it }
@@ -595,15 +593,12 @@ object AppUpdateManager {
 }
 
 private const val CHECK_INTERVAL_MILLIS = 60 * 60 * 1_000L
-private const val CACHE_SOURCE = "github-releases-elegant-v1"
+private const val CACHE_SOURCE = "github-releases-elegant-disc-v1"
 private val PREFERRED_APK_NAMES =
     listOf(
-        "Elegant-release.apk",
-        "Elegant.apk",
-        "Elegant-Android-release.apk",
-        "androidApp-release.apk",
-        "Elegant.apk",
-        "Elegant-Android-release.apk",
-        "nightly-Elegant-Android-release.apk",
+        "ElegantDisc-release.apk",
+        "ElegantDisc.apk",
+        "ElegantDisc-Android-release.apk",
+        "nightly-ElegantDisc-Android-release.apk",
     )
 private val BLOCKED_APK_MARKERS = listOf("debug", "unsigned", "unaligned", "test", "benchmark")

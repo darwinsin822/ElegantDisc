@@ -144,9 +144,6 @@ import com.metrolist.shared.constants.PlaybackSpeedKey
 import com.metrolist.shared.constants.PlayerConfigRemoteEtagKey
 import com.metrolist.shared.constants.PlayerConfigRemoteSourceUrlKey
 import com.metrolist.shared.constants.PlaylistCollectionSortingsKey
-import com.metrolist.shared.constants.RadioSortModeKey
-import com.metrolist.shared.constants.RecentRadioStationsKey
-import com.metrolist.shared.constants.SavedRadioStationsKey
 import com.metrolist.shared.constants.PlaylistEditLockKey
 import com.metrolist.shared.constants.PlaylistPickerSortDirectionKey
 import com.metrolist.shared.constants.PlaylistPickerSortKey
@@ -154,12 +151,15 @@ import com.metrolist.shared.constants.PlaylistSongSortingsKey
 import com.metrolist.shared.constants.PreferWordSyncedLyricsKey
 import com.metrolist.shared.constants.PromptContinuePlaybackKey
 import com.metrolist.shared.constants.QueuedYouTubeHistoryJsonKey
+import com.metrolist.shared.constants.RadioSortModeKey
 import com.metrolist.shared.constants.RecentPlayedSearchSongsJsonKey
+import com.metrolist.shared.constants.RecentRadioStationsKey
+import com.metrolist.shared.constants.SavedRadioStationsKey
 import com.metrolist.shared.constants.SeekDurationSecondsKey
 import com.metrolist.shared.constants.SentryEnabledKey
+import com.metrolist.shared.constants.ShowBottomNavDownloadsKey
 import com.metrolist.shared.constants.ShowBottomNavHomeKey
 import com.metrolist.shared.constants.ShowBottomNavLibraryKey
-import com.metrolist.shared.constants.ShowBottomNavLocalMusicKey
 import com.metrolist.shared.constants.ShowBottomNavSearchKey
 import com.metrolist.shared.constants.ShowExpressiveMiniPlayerLikeButtonKey
 import com.metrolist.shared.constants.ShowExpressiveMiniPlayerNextButtonKey
@@ -322,7 +322,7 @@ class Settings(
     var materialYouEnabled by preference(true)
     var uiEnhancements by preference(true)
     var dynamicTheme by preference(true)
-    var themeMode by preference(ThemeMode.AUTO)
+    var themeMode by preference(ThemeMode.DARK)
     var brandTheme by preference(BrandTheme.METRO)
     var brandThemePersistent by preference(true)
     var autoPureBlack by preference(AutoPureBlackKey, false)
@@ -578,7 +578,7 @@ class Settings(
     var showBottomNavHome by preference(ShowBottomNavHomeKey, true)
     var showBottomNavSearch by preference(ShowBottomNavSearchKey, true)
     var showBottomNavLibrary by preference(ShowBottomNavLibraryKey, true)
-    var showBottomNavLocalMusic by preference(ShowBottomNavLocalMusicKey, true)
+    var showBottomNavDownloads by preference(ShowBottomNavDownloadsKey, true)
     var speedDialArtworkRefreshTimes by blobPreference(SpeedDialArtworkRefreshTimesKey)
     var speedDialSurprisePinned by preference(SpeedDialSurprisePinnedKey, false)
 
@@ -589,7 +589,7 @@ class Settings(
     var showCachedPlaylist by preference(true)
 
     var songCacheEnabled by preference(false)
-    var maxSongCacheSize by preference(1024)
+    var maxSongCacheSize by preference(0)
     var maxImageCacheSize by preference(512)
     var audioCacheLocation by preference("INTERNAL")
     var downloadLocation by preference("INTERNAL")
@@ -635,7 +635,7 @@ class Settings(
     var discordButton1Url by preference("{song.url}")
     var discordButton2Enabled by preference(true)
     var discordButton2Text by preference("Visit Metrolist")
-    var discordButton2Url by preference("https://github.com/darwinsin822/Elegant")
+    var discordButton2Url by preference("https://github.com/darwinsin822/ElegantDisc")
     var discordUsername by preference("")
     var discordName by preference("")
     var discordAvatar by preference("")

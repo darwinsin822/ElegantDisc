@@ -252,10 +252,10 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.elegant.music"
+        applicationId = "com.elegant.disc"
         minSdk = 24
         targetSdk = 37
-        versionCode = 159
+        versionCode = 1
         versionName = appVersion
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -282,15 +282,7 @@ android {
             keyAliasName.isNotBlank() &&
             keyPasswordVal.isNotBlank()
 
-    val metrospotKeystoreFile = file("metrospot-release.jks")
-
     signingConfigs {
-        create("metrospotRelease") {
-            storeFile = metrospotKeystoreFile
-            storePassword = System.getenv("METROSPOT_STORE_PASSWORD") ?: "metrospot2026"
-            keyAlias = System.getenv("METROSPOT_KEY_ALIAS") ?: "metrospot"
-            keyPassword = System.getenv("METROSPOT_KEY_PASSWORD") ?: "metrospot2026"
-        }
         if (hasReleaseSigning) {
             create("release") {
                 storeFile = File(keystorePath)
@@ -307,7 +299,7 @@ android {
             isShrinkResources = true
             ndk.debugSymbolLevel = "FULL"
             optimization.keepRules { ignoreFrom("com.materialkolor:material-kolor-android:5.0.1") }
-            manifestPlaceholders["appLabel"] = "Elegant"
+            manifestPlaceholders["appLabel"] = "Elegant Disc"
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
@@ -315,7 +307,6 @@ android {
             signingConfig =
                 when {
                     hasReleaseSigning -> signingConfigs["release"]
-                    metrospotKeystoreFile.exists() -> signingConfigs["metrospotRelease"]
                     else -> null
                 }
         }
@@ -330,13 +321,13 @@ android {
         // IzzyOnDroid ships updates itself and must not carry Sentry or Lyprio credentials.
         create("izzy") {
             initWith(getByName("release"))
-            manifestPlaceholders["appLabel"] = "Elegant"
+            manifestPlaceholders["appLabel"] = "Elegant Disc"
             buildConfigField("Boolean", "UPDATER_ENABLED", "false")
             matchingFallbacks += "release"
         }
         debug {
             applicationIdSuffix = ".debug"
-            manifestPlaceholders["appLabel"] = "Elegant Debug"
+            manifestPlaceholders["appLabel"] = "Elegant Disc Debug"
         }
     }
 

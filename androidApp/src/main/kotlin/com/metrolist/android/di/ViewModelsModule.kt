@@ -10,7 +10,6 @@ package com.metrolist.android.di
 import android.app.Application
 import com.metrolist.android.R
 import com.metrolist.android.data.PlayHistoryRepository
-import com.metrolist.android.local.viewmodel.LocalMusicViewModel
 import com.metrolist.android.playback.AndroidPlayerPlatformServices
 import com.metrolist.android.playback.PlayerConnection
 import com.metrolist.android.radio.RadioViewModel
@@ -83,7 +82,6 @@ val viewModelsModule =
             )
         }
         viewModelOf(::SearchViewModel)
-        viewModelOf(::LocalMusicViewModel)
         viewModelOf(::RadioViewModel)
         single { DirectCanvasProvider(get()) }
 

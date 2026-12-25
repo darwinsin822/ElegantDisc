@@ -14,60 +14,60 @@ import androidx.compose.ui.graphics.Color
 // Brand palettes are explicit, fixed schemes. They never go through materialkolor: the tonal
 // generator would desaturate them into generic pastel palettes and lose the brand identity.
 
-private val ElegantGoldDark =
+private val DiscVioletDark =
     darkColorScheme(
-        primary = Color(0xFFE8C882),
-        onPrimary = Color(0xFF090A0D),
-        primaryContainer = Color(0xFF2D2414),
-        onPrimaryContainer = Color(0xFFFFE9B3),
-        secondary = Color(0xFFC9A452),
-        onSecondary = Color(0xFF090A0D),
-        secondaryContainer = Color(0xFF221C10),
-        onSecondaryContainer = Color(0xFFF3E2B8),
-        tertiary = Color(0xFFD4AF37),
-        onTertiary = Color(0xFF090A0D),
-        background = Color(0xFF090A0D),
-        onBackground = Color(0xFFF7F2E8),
-        surface = Color(0xFF121318),
-        onSurface = Color(0xFFF7F2E8),
-        surfaceVariant = Color(0xFF1E2028),
-        onSurfaceVariant = Color(0xFFC8C2B6),
+        primary = Color(0xFFC4B5FD),
+        onPrimary = Color(0xFF09090B),
+        primaryContainer = Color(0xFF392365),
+        onPrimaryContainer = Color(0xFFEDE9FE),
+        secondary = Color(0xFFA78BFA),
+        onSecondary = Color(0xFF09090B),
+        secondaryContainer = Color(0xFF271C40),
+        onSecondaryContainer = Color(0xFFE9D5FF),
+        tertiary = Color(0xFF8B5CF6),
+        onTertiary = Color(0xFF09090B),
+        background = Color(0xFF09090B),
+        onBackground = Color(0xFFFAFAFA),
+        surface = Color(0xFF18181B),
+        onSurface = Color(0xFFFAFAFA),
+        surfaceVariant = Color(0xFF27272A),
+        onSurfaceVariant = Color(0xFFD4D4D8),
         surfaceContainerLowest = Color(0xFF050608),
         surfaceContainerLow = Color(0xFF0D0E12),
-        surfaceContainer = Color(0xFF14151B),
-        surfaceContainerHigh = Color(0xFF1C1E26),
-        surfaceContainerHighest = Color(0xFF252833),
-        outline = Color(0xFF474239),
-        outlineVariant = Color(0xFF26241F),
+        surfaceContainer = Color(0xFF19181F),
+        surfaceContainerHigh = Color(0xFF211F2B),
+        surfaceContainerHighest = Color(0xFF302D3B),
+        outline = Color(0xFF575269),
+        outlineVariant = Color(0xFF302B40),
         error = Color(0xFFCF6679),
-        onError = Color(0xFF090A0D),
-        inverseSurface = Color(0xFFF7F2E8),
-        inverseOnSurface = Color(0xFF090A0D),
-        inversePrimary = Color(0xFFB59347),
+        onError = Color(0xFF09090B),
+        inverseSurface = Color(0xFFFAFAFA),
+        inverseOnSurface = Color(0xFF09090B),
+        inversePrimary = Color(0xFF8051DA),
         scrim = Color(0xFF000000),
     )
 
-private val ElegantGoldLight =
+private val DiscVioletLight =
     lightColorScheme(
-        primary = Color(0xFFB59347),
-        onPrimary = Color(0xFF090A0D),
-        primaryContainer = Color(0xFFF5E6C4),
-        onPrimaryContainer = Color(0xFF2D220A),
-        secondary = Color(0xFFD4AF37),
-        onSecondary = Color(0xFF090A0D),
-        secondaryContainer = Color(0xFFF8EED5),
-        onSecondaryContainer = Color(0xFF2A210C),
-        tertiary = Color(0xFF8C6D23),
+        primary = Color(0xFF8051DA),
+        onPrimary = Color(0xFF09090B),
+        primaryContainer = Color(0xFFEDE9FE),
+        onPrimaryContainer = Color(0xFF2E1065),
+        secondary = Color(0xFF8B5CF6),
+        onSecondary = Color(0xFF09090B),
+        secondaryContainer = Color(0xFFF5F3FF),
+        onSecondaryContainer = Color(0xFF312044),
+        tertiary = Color(0xFF6638AC),
         onTertiary = Color(0xFFFFFFFF),
-        background = Color(0xFFFAF6EE),
+        background = Color(0xFFFAFAFF),
         onBackground = Color(0xFF141311),
-        surface = Color(0xFFFFFDF8),
+        surface = Color(0xFFFDFBFF),
         onSurface = Color(0xFF141311),
-        surfaceVariant = Color(0xFFEDE6D6),
-        onSurfaceVariant = Color(0xFF4E4739),
+        surfaceVariant = Color(0xFFEAE7F2),
+        onSurfaceVariant = Color(0xFF484555),
         surfaceContainerLowest = Color(0xFFFFFFFF),
-        surfaceContainerLow = Color(0xFFF6F1E5),
-        surfaceContainer = Color(0xFFEFE8D8),
+        surfaceContainerLow = Color(0xFFF7F4FC),
+        surfaceContainer = Color(0xFFF0ECFA),
         surfaceContainerHigh = Color(0xFFE6DEC9),
         surfaceContainerHighest = Color(0xFFDCD3BC),
         outline = Color(0xFFB5AB95),
@@ -75,8 +75,8 @@ private val ElegantGoldLight =
         error = Color(0xFFB00020),
         onError = Color(0xFFFFFFFF),
         inverseSurface = Color(0xFF141311),
-        inverseOnSurface = Color(0xFFFAF6EE),
-        inversePrimary = Color(0xFFE8C882),
+        inverseOnSurface = Color(0xFFFAFAFF),
+        inversePrimary = Color(0xFFC4B5FD),
         scrim = Color(0xFF000000),
     )
 
@@ -255,7 +255,7 @@ fun brandColorScheme(
     persistent: Boolean = true,
 ): ColorScheme? =
     when (theme) {
-        BrandTheme.METRO -> if (!persistent) null else if (isDark) ElegantGoldDark else ElegantGoldLight
+        BrandTheme.METRO -> if (!persistent) null else if (isDark) DiscVioletDark else DiscVioletLight
         BrandTheme.SPOTIFY -> SpotifyDark
         BrandTheme.DEEZER -> DeezerDark
         BrandTheme.TIDAL -> TidalDark
@@ -292,7 +292,7 @@ fun brandThemeIsDark(
  */
 fun brandGradientColors(theme: BrandTheme): List<Color> =
     when (theme) {
-        BrandTheme.METRO -> listOf(Color(0xFF090A0D), Color(0xFF1F1A10), Color(0xFFE8C882))
+        BrandTheme.METRO -> listOf(Color(0xFF09090B), Color(0xFF1F1A10), Color(0xFFC4B5FD))
         BrandTheme.SPOTIFY -> listOf(Color(0xFF1DB954), Color(0xFF121212))
         BrandTheme.DEEZER -> listOf(Color(0xFFA238FF), Color(0xFFFF0092))
         BrandTheme.TIDAL -> listOf(Color(0xFF000000), Color(0xFF003738), Color(0xFF00FFFF))
@@ -311,6 +311,6 @@ fun brandPreviewColors(
     return if (scheme != null) {
         listOf(scheme.background, scheme.surface, scheme.primary)
     } else {
-        listOf(Color(0xFF090A0D), Color(0xFF14151B), DefaultThemeColor)
+        listOf(Color(0xFF09090B), Color(0xFF19181F), DefaultThemeColor)
     }
 }
