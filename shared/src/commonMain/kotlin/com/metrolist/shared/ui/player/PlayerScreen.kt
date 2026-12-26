@@ -155,6 +155,7 @@ import com.metrolist.shared.api.artwork.CanvasContentSource
 import com.metrolist.shared.cast.CastState
 import com.metrolist.shared.constants.QueuePeekHeight
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.appearance_player_style
 import com.metrolist.shared.generated.resources.action_like
 import com.metrolist.shared.generated.resources.album_art
 import com.metrolist.shared.generated.resources.cast
@@ -232,6 +233,8 @@ import com.metrolist.shared.ui.navigation.NavigationBackHandler
 import com.metrolist.shared.ui.navigation.blockInput
 import com.metrolist.shared.ui.player.rechord.ElegantPlayerHost
 import com.metrolist.shared.ui.player.rechord.ElegantSkinPickerDialog
+import com.metrolist.shared.ui.player.rechord.ABLoopState
+import com.metrolist.shared.ui.player.rechord.ReChordStudioState
 import com.metrolist.shared.ui.player.rechord.MetroChordPlayerSkin
 import com.metrolist.shared.ui.player.rechord.VinylDiscFinish
 import com.metrolist.shared.ui.theme.BrandTheme
@@ -590,8 +593,10 @@ fun PlayerScreen(
     var showSleepTimerDialog by remember { mutableStateOf(false) }
     var showLyricsMenu by remember { mutableStateOf(false) }
     var showLyricsOffsetEditor by rememberSaveable(currentSong?.id) { mutableStateOf(false) }
-    var activeElegantSkin by rememberSaveable { mutableStateOf(MetroChordPlayerSkin.VINYL) }
-    var activeVinylFinish by rememberSaveable { mutableStateOf(VinylDiscFinish.GOLD) }
+    val activeElegantSkin = MetroChordPlayerSkin.entries.find { it.name == Settings.shared.elegantPlayerSkin } ?: MetroChordPlayerSkin.DISCMAN
+    var studioSettings by remember { mutableStateOf(ReChordStudioState()) }
+    var trackLoop by remember(currentSong?.id) { mutableStateOf(ABLoopState()) }
+    var activeVinylFinish by rememberSaveable { mutableStateOf(VinylDiscFinish.MATTE_BLACK) }
     var showElegantSkinPicker by remember { mutableStateOf(false) }
     val hapticManager = rememberMetrolistHaptics()
     var seekFeedback by remember { mutableStateOf<SeekFeedback?>(null) }
@@ -2516,11 +2521,16 @@ fun PlayerScreen(
                         !isFullscreen &&
                         !uiState.isVideoModeActive &&
                         !uiState.isLyricsVisible &&
-                        !queueSheetState.isExpanded &&
+                        queueSheetState.isCollapsed &&
                         !isTv
                     ) {
                         ElegantPlayerHost(
                             skin = activeElegantSkin,
+                            studioState = studioSettings.copy(abLoop = trackLoop),
+                            onStudioChange = {
+                                trackLoop = it.abLoop
+                                studioSettings = it.copy(abLoop = ABLoopState())
+                            },
                             vinylFinish = activeVinylFinish,
                             viewModel = viewModel,
                             uiState = uiState,
@@ -2528,8 +2538,7 @@ fun PlayerScreen(
                             isLiked = isLiked,
                             volume = volume,
                             playerSession = playerConnection,
-                            outputDeviceName = castState.device?.name?.takeIf { it.isNotBlank() } ?: "This phone",
-                            onSwitchSkin = { activeElegantSkin = activeElegantSkin.nextReChord() },
+                            onSwitchSkin = { showElegantSkinPicker = true },
                             onMoreClick = { showPlayerMenu = true },
                             onLyricsClick = { viewModel.setLyricsVisible(true) },
                             onOutputClick = { showPlayerMenu = true },
@@ -2541,9 +2550,13 @@ fun PlayerScreen(
                     PopupVisibility(visible = showElegantSkinPicker) {
                         ElegantSkinPickerDialog(
                             currentSkin = activeElegantSkin,
+                            includeDiscman = true,
                             currentFinish = activeVinylFinish,
                             accentColor = uiState.dominantColor,
-                            onSelectSkin = { activeElegantSkin = it },
+                            onSelectSkin = {
+                                Settings.shared.elegantPlayerSkin = it.name
+                                showElegantSkinPicker = false
+                            },
                             onSelectFinish = { activeVinylFinish = it },
                             onDismiss = { showElegantSkinPicker = false },
                         )
@@ -2560,7 +2573,16 @@ fun PlayerScreen(
                                 showPlayerMenu = false
                                 showSongDetails = true
                             },
-                            extraActions = landscapeMenuActions,
+                            extraActions =
+                                if (isTv) landscapeMenuActions else landscapeMenuActions +
+                                    PlayerMenuAction(
+                                        icon = MetrolistIcons.Outlined.Palette,
+                                        title = stringResource(Res.string.appearance_player_style),
+                                        onClick = {
+                                            showPlayerMenu = false
+                                            showElegantSkinPicker = true
+                                        },
+                                    ),
                         )
                     }
 

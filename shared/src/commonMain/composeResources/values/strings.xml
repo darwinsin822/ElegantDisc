@@ -8,6 +8,20 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Bottom navigation -->
     <!-- Translators: Label for app name in the multiple app screens. -->
+    <string name="discman_name" translatable="false">Discman</string>
+    <string name="discman_color">Discman color</string>
+    <string name="discman_track">TRK %1$s</string>
+    <string name="discman_studio">Audio Studio</string>
+    <string name="discman_color_cyan">Electric cyan</string>
+    <string name="discman_color_violet">Ultraviolet</string>
+    <string name="discman_color_pink">Neon pink</string>
+    <string name="discman_color_green">Laser green</string>
+    <string name="discman_color_blue">Electric blue</string>
+    <string name="discman_color_orange">Orange</string>
+    <string name="discman_color_yellow">Bright yellow</string>
+    <string name="discman_color_red">Vivid red</string>
+    <string name="discman_color_turquoise">Turquoise</string>
+    <string name="discman_color_magenta">Magenta</string>
     <string name="app_name" translatable="false">Elegant Disc</string>
     <string name="account_menu_license" translatable="false">GPL-3.0 Elegant Disc</string>
     <!-- Translators: Apple mobile platform name displayed in application information. -->
@@ -976,6 +990,7 @@
     <!-- Translators: Brand theme option that keeps the current Metro appearance. -->
     <string name="brand_theme_metro">Elegant Disc (Obsidian &amp; Violet)</string>
     <!-- Translators: Brand theme option with a Spotify-inspired color palette. No logo or trademark is used. -->
+    <string name="brand_theme_obsidian_gold">Obsidian Gold</string>
     <string name="brand_theme_spotify">Spotify style</string>
     <!-- Translators: Brand theme option with a Deezer-inspired color palette. No logo or trademark is used. -->
     <string name="brand_theme_deezer">Deezer style</string>

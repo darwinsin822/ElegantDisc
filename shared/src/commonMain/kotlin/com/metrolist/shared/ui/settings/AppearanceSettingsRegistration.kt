@@ -90,6 +90,11 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 preview = { BrandThemePreview(BrandTheme.METRO) },
             ),
             SettingsChoice(
+                BrandTheme.OBSIDIAN_GOLD.name,
+                stringResource(Res.string.brand_theme_obsidian_gold),
+                preview = { BrandThemePreview(BrandTheme.OBSIDIAN_GOLD) },
+            ),
+            SettingsChoice(
                 BrandTheme.SPOTIFY.name,
                 stringResource(Res.string.brand_theme_spotify),
                 preview = { BrandThemePreview(BrandTheme.SPOTIFY) },

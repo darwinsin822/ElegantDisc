@@ -18,6 +18,23 @@ import com.russhwolf.settings.Settings as KmpSettings
 
 class SettingsTest {
     @Test
+    fun switchingPlayerStyleKeepsDiscmanColorAcrossRestartAndBackup() {
+        val backing = MapSettings()
+        val settings = Settings(backing)
+        assertEquals("DISCMAN", settings.elegantPlayerSkin)
+        settings.discmanAccent = 9
+        settings.elegantPlayerSkin = "VINYL"
+        val restarted = Settings(backing)
+        assertEquals("VINYL", restarted.elegantPlayerSkin)
+        assertEquals(9, restarted.discmanAccent)
+        val restored = Settings(MapSettings())
+        restored.importBackupSettings(restarted.exportBackupSettings())
+        assertEquals("VINYL", restored.elegantPlayerSkin)
+        restored.elegantPlayerSkin = "DISCMAN"
+        assertEquals(9, restored.discmanAccent)
+    }
+
+    @Test
     fun playlistLockDefaultsOnAndRemembersUnlockAcrossRestartAndBackup() {
         val backing = MapSettings()
         val settings = Settings(backing)

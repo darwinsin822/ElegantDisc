@@ -4,6 +4,10 @@
 
 Elegant Disc es una aplicación independiente basada en [Elegant v14.0.7](https://github.com/darwinsin822/Elegant/releases/tag/v14.0.7). Su paquete `com.elegant.disc` permite instalarla junto a Elegant. Tiene biblioteca y datos propios.
 
+## Personalizar Discman
+
+Toca la paleta de la esquina superior derecha para elegir entre diez colores sobre fondo negro. El icono de disco del panel inferior abre el selector de estilos. Si cambias al estilo clásico, puedes volver desde el menú de tres puntos del reproductor. El botón de barras abre Audio Studio.
+
 ## Escuchar sin conexión
 
 Usa **Descargar** en una canción, álbum o lista. La pestaña **Descargas** reúne las canciones disponibles sin conexión y permite abrir la cola para revisar transferencias y reintentar errores. Por defecto, las descargas requieren Wi-Fi. Puedes cambiarlo en los ajustes de almacenamiento.

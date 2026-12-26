@@ -14,7 +14,6 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -56,7 +55,7 @@ import com.metrolist.shared.ui.icons.MetrolistIcons
 
 /**
  * Complete Now Playing Screen for **Elegant** with portrait and dedicated landscape layouts,
- * real-time Audio Path Mode badge, Vinyl Studio & turntable scratch scrubbing, and the
+ * Vinyl Studio & turntable scratch scrubbing, and the
  * ReChord Audio Studio hub.
  */
 @Composable
@@ -77,8 +76,6 @@ fun ElegantNowPlayingScreen(
     currentLyricLine: String,
     activeWordIndex: Int,
     secondaryLyricLine: String?,
-    automixStatus: String?,
-    pipelineInfo: AudioPipelineInfo,
     studioState: ReChordStudioState = ReChordStudioState(),
     lookAheadTracks: List<LookAheadTrackStatus> = emptyList(),
     onUpdateStudioState: (ReChordStudioState) -> Unit = {},
@@ -98,23 +95,15 @@ fun ElegantNowPlayingScreen(
     onDownloadClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
-    val palette = remember(seedColor) { ReChordPalette.fromSeed(seedColor) }
+    val vinyl = skin == MetroChordPlayerSkin.VINYL
+    val palette = remember(seedColor, vinyl) { ReChordPalette.fromSeed(seedColor, vinyl) }
     val bgTop by animateColorAsState(palette.backgroundTop, tween(650), label = "bgTop")
     val bgBottom by animateColorAsState(palette.backgroundBottom, tween(650), label = "bgBottom")
     val accent by animateColorAsState(palette.accent, tween(550), label = "accent")
     val btnFill by animateColorAsState(palette.surfaceButton, tween(550), label = "btnFill")
 
-    var showAudioPipeline by remember { mutableStateOf(false) }
     var showAudioStudio by remember { mutableStateOf(false) }
     var showManualLyricsEditor by remember { mutableStateOf(false) }
-
-    val audioPathMode = remember(pipelineInfo, studioState.eq.enabled, studioState.dac.usbDirectPreferred) {
-        resolveAudioPathMode(
-            info = pipelineInfo,
-            eqEnabled = studioState.eq.enabled,
-            usbDacMode = studioState.dac.usbDirectPreferred || studioState.dac.activeKind == OutputDeviceKind.USB_DAC,
-        )
-    }
 
     BoxWithConstraints(
         modifier = modifier
@@ -124,7 +113,7 @@ fun ElegantNowPlayingScreen(
                 Brush.verticalGradient(
                     0.0f to bgTop.copy(alpha = 1f),
                     0.55f to bgBottom.copy(alpha = 1f),
-                    1.0f to Color(0xFF09090B),
+                    1.0f to if (vinyl) Color.Black else Color(0xFF09090B),
                 ),
             ),
     ) {
@@ -195,11 +184,9 @@ fun ElegantNowPlayingScreen(
                             overflow = TextOverflow.Ellipsis,
                         )
                         Spacer(modifier = Modifier.height(8.dp))
-                        AudioPathBadgeRow(
-                            mode = audioPathMode,
+                        StudioControlsRow(
                             abLoop = studioState.abLoop,
                             accent = accent,
-                            onPipelineClick = { showAudioPipeline = true },
                             onStudioClick = { showAudioStudio = true },
                             onToggleAB = {
                                 val nextLoop = when {
@@ -344,6 +331,7 @@ fun ElegantNowPlayingScreen(
                                 }
                             }
 
+                            MetroChordPlayerSkin.DISCMAN,
                             MetroChordPlayerSkin.VINYL,
                             MetroChordPlayerSkin.PICTURE_DISC,
                             MetroChordPlayerSkin.DEFAULT,
@@ -526,12 +514,9 @@ fun ElegantNowPlayingScreen(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                // ── Feature #3: Bit-Perfect / Real-Time Audio Path Banner + Studio / A-B ──
-                AudioPathBadgeRow(
-                    mode = audioPathMode,
+                StudioControlsRow(
                     abLoop = studioState.abLoop,
                     accent = accent,
-                    onPipelineClick = { showAudioPipeline = true },
                     onStudioClick = { showAudioStudio = true },
                     onToggleAB = {
                         val nextLoop = when {
@@ -549,40 +534,6 @@ fun ElegantNowPlayingScreen(
                 )
 
                 Spacer(modifier = Modifier.height(6.dp))
-
-                // ── Clickable Audio Specs & Status Line ──────────────────────
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable(
-                            interactionSource = remember { MutableInteractionSource() },
-                            indication = null,
-                            onClick = { showAudioPipeline = true },
-                        )
-                        .padding(horizontal = 24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(
-                        text = pipelineInfo.compactMetadataLine,
-                        color = palette.onBackground.copy(alpha = 0.72f),
-                        fontSize = 11.5.sp,
-                        fontWeight = FontWeight.Medium,
-                        textAlign = TextAlign.Center,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    if (!automixStatus.isNullOrBlank()) {
-                        Spacer(modifier = Modifier.height(2.dp))
-                        Text(
-                            text = automixStatus,
-                            color = palette.onBackground.copy(alpha = 0.44f),
-                            fontSize = 11.sp,
-                            textAlign = TextAlign.Center,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
 
                 // ── Track Continuity Progress Bar (Seekbar) ──────────────────
                 TrackContinuitySeekbar(
@@ -631,30 +582,6 @@ fun ElegantNowPlayingScreen(
                     )
                 }
 
-                // ── High-Resolution Lossless Wave Badge (opens Audio Pipeline) ───
-                Row(
-                    modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .clip(RoundedCornerShape(50))
-                        .clickable { showAudioPipeline = true }
-                        .padding(horizontal = 12.dp, vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(
-                        imageVector = MetrolistIcons.Outlined.Equalizer,
-                        contentDescription = null,
-                        tint = palette.onBackground.copy(alpha = 0.78f),
-                        modifier = Modifier.size(16.dp),
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = pipelineInfo.losslessBadgeText,
-                        color = palette.onBackground.copy(alpha = 0.78f),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
-                    )
-                }
-
                 Spacer(modifier = Modifier.height(8.dp))
 
                 // ── Bottom Action Bar (Lyrics / Download / Output / Queue) ───
@@ -684,13 +611,7 @@ fun ElegantNowPlayingScreen(
                         )
                     }
                     BottomActionIcon(
-                        icon = if (pipelineInfo.outputDeviceLabel.contains("headphone", ignoreCase = true) ||
-                            pipelineInfo.outputDeviceLabel.contains("auricular", ignoreCase = true)
-                        ) {
-                            MetrolistIcons.Outlined.Headphones
-                        } else {
-                            MetrolistIcons.Outlined.Cast
-                        },
+                        icon = MetrolistIcons.Outlined.Cast,
                         contentDescription = "Salida de audio",
                         tint = accent,
                         onClick = onOutputClick,
@@ -703,29 +624,7 @@ fun ElegantNowPlayingScreen(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(4.dp))
-
-                // ── Active Output Device Label ───────────────────────────────
-                Text(
-                    text = pipelineInfo.outputDeviceLabel,
-                    color = palette.onBackgroundMuted.copy(alpha = 0.75f),
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Medium,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable(onClick = onOutputClick)
-                        .padding(bottom = 10.dp),
-                )
             }
-        }
-
-        // ── Live Audio Pipeline Modal ────────────────────────────────────────
-        if (showAudioPipeline) {
-            AudioPipelineDialog(
-                info = pipelineInfo,
-                onDismiss = { showAudioPipeline = false },
-            )
         }
 
         // ── ReChord Audio Studio Hub Modal ───────────────────────────────────
@@ -762,11 +661,9 @@ fun ElegantNowPlayingScreen(
 }
 
 @Composable
-private fun AudioPathBadgeRow(
-    mode: AudioPathMode,
+private fun StudioControlsRow(
     abLoop: ABLoopState,
     accent: Color,
-    onPipelineClick: () -> Unit,
     onStudioClick: () -> Unit,
     onToggleAB: () -> Unit,
     modifier: Modifier = Modifier,
@@ -776,24 +673,6 @@ private fun AudioPathBadgeRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // Real-time Bit-Perfect / Audio Path badge
-        Box(
-            modifier = Modifier
-                .clip(RoundedCornerShape(50))
-                .background(mode.accentColor.copy(alpha = 0.14f))
-                .border(1.dp, mode.accentColor.copy(alpha = 0.45f), RoundedCornerShape(50))
-                .clickable(onClick = onPipelineClick)
-                .padding(horizontal = 10.dp, vertical = 4.dp),
-        ) {
-            Text(
-                text = mode.badgeText,
-                color = mode.accentColor,
-                fontSize = 10.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 0.8.sp,
-            )
-        }
-
         // Quick Studio Hub pill
         Box(
             modifier = Modifier

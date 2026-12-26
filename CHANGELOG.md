@@ -1,5 +1,13 @@
 # Elegant Disc
 
+## 1.1.0 · Discman
+
+- El vinilo empieza en negro mate y el fondo pasa del color dominante de la carátula al negro. Obsidian Gold añade una opción negra y dorada en Apariencia.
+- Nuevo reproductor Discman con fondo negro, carátula giratoria, número de pista y controles separados. El selector de paleta ofrece diez colores y recuerda la elección.
+- El menú del reproductor permite volver a los estilos anteriores. Audio Studio conserva sus ajustes al abrir la cola y las letras; el bucle A-B se restablece al cambiar de canción.
+- Se retiran Audio Pipeline, las puntuaciones de fidelidad y las etiquetas de calidad estimadas. El progreso sigue la posición del reproductor en lugar de consultar un temporizador.
+- El APK de distribución excluye los recursos de Python exclusivos de x86_64 y conserva el inventario de los recursos ARM.
+
 ## 1.0.0 · 2026-12-25
 
 - Nueva aplicación Android basada en Elegant v14.0.7, con tema obsidiana y violeta.

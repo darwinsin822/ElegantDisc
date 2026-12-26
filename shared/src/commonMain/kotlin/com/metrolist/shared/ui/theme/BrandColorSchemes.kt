@@ -14,6 +14,37 @@ import androidx.compose.ui.graphics.Color
 // Brand palettes are explicit, fixed schemes. They never go through materialkolor: the tonal
 // generator would desaturate them into generic pastel palettes and lose the brand identity.
 
+private val ObsidianGold =
+    darkColorScheme(
+        primary = Color(0xFFE8C882),
+        onPrimary = Color.Black,
+        primaryContainer = Color(0xFF503D12),
+        onPrimaryContainer = Color(0xFFFFE7B2),
+        secondary = Color(0xFFD4AF37),
+        onSecondary = Color.Black,
+        secondaryContainer = Color(0xFF382E19),
+        onSecondaryContainer = Color(0xFFF6E4BF),
+        tertiary = Color(0xFFF4D9AA),
+        onTertiary = Color.Black,
+        tertiaryContainer = Color(0xFF463522),
+        onTertiaryContainer = Color(0xFFFFE5C6),
+        background = Color.Black,
+        onBackground = Color(0xFFFAFAFA),
+        surface = Color(0xFF121212),
+        surfaceTint = Color(0xFFE8C882),
+        onSurface = Color(0xFFFAFAFA),
+        surfaceVariant = Color(0xFF292724),
+        onSurfaceVariant = Color(0xFFDED8CB),
+        surfaceContainerLowest = Color.Black,
+        surfaceContainerLow = Color(0xFF0C0C0C),
+        surfaceContainer = Color(0xFF181818),
+        surfaceContainerHigh = Color(0xFF232220),
+        surfaceContainerHighest = Color(0xFF302E29),
+        outline = Color(0xFF9A907B),
+        outlineVariant = Color(0xFF484338),
+        inversePrimary = Color(0xFF715514),
+    )
+
 private val DiscVioletDark =
     darkColorScheme(
         primary = Color(0xFFC4B5FD),
@@ -255,16 +286,40 @@ fun brandColorScheme(
     persistent: Boolean = true,
 ): ColorScheme? =
     when (theme) {
-        BrandTheme.METRO -> if (!persistent) null else if (isDark) DiscVioletDark else DiscVioletLight
-        BrandTheme.SPOTIFY -> SpotifyDark
-        BrandTheme.DEEZER -> DeezerDark
-        BrandTheme.TIDAL -> TidalDark
-        BrandTheme.APPLE_MUSIC -> if (isDark) AppleMusicDark else AppleMusicLight
+        BrandTheme.METRO -> {
+            if (!persistent) {
+                null
+            } else if (isDark) {
+                DiscVioletDark
+            } else {
+                DiscVioletLight
+            }
+        }
+
+        BrandTheme.OBSIDIAN_GOLD -> {
+            ObsidianGold
+        }
+
+        BrandTheme.SPOTIFY -> {
+            SpotifyDark
+        }
+
+        BrandTheme.DEEZER -> {
+            DeezerDark
+        }
+
+        BrandTheme.TIDAL -> {
+            TidalDark
+        }
+
+        BrandTheme.APPLE_MUSIC -> {
+            if (isDark) AppleMusicDark else AppleMusicLight
+        }
     }
 
 /**
  * Resolves the brand scheme with the repo-wide precedence rules:
- * - when [persistent] is true, even [BrandTheme.METRO] locks the Obsidian & Gold palette;
+ * - when [persistent] is true, even [BrandTheme.METRO] locks the Obsidian & Violet palette;
  * - Spotify, Deezer and Tidal stay dark even when the system is light;
  * - pure black is applied to every brand except Deezer, whose identity forbids pure black.
  */
@@ -293,6 +348,7 @@ fun brandThemeIsDark(
 fun brandGradientColors(theme: BrandTheme): List<Color> =
     when (theme) {
         BrandTheme.METRO -> listOf(Color(0xFF09090B), Color(0xFF1F1A10), Color(0xFFC4B5FD))
+        BrandTheme.OBSIDIAN_GOLD -> listOf(Color.Black, Color(0xFF382E19), ObsidianGold.primary)
         BrandTheme.SPOTIFY -> listOf(Color(0xFF1DB954), Color(0xFF121212))
         BrandTheme.DEEZER -> listOf(Color(0xFFA238FF), Color(0xFFFF0092))
         BrandTheme.TIDAL -> listOf(Color(0xFF000000), Color(0xFF003738), Color(0xFF00FFFF))

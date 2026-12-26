@@ -22,7 +22,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import com.metrolist.shared.ui.icons.MetrolistIcons
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,6 +36,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.appearance_player_style
+import com.metrolist.shared.generated.resources.discman_name
+import com.metrolist.shared.ui.icons.MetrolistIcons
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun ElegantSkinPickerDialog(
@@ -45,22 +50,25 @@ fun ElegantSkinPickerDialog(
     onSelectSkin: (MetroChordPlayerSkin) -> Unit,
     onSelectFinish: (VinylDiscFinish) -> Unit,
     onDismiss: () -> Unit,
+    includeDiscman: Boolean = false,
 ) {
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp)
-                .clip(RoundedCornerShape(26.dp))
-                .background(Color(0xFF17171A))
-                .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(26.dp))
-                .padding(20.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp)
+                    .clip(RoundedCornerShape(26.dp))
+                    .background(Color(0xFF17171A))
+                    .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(26.dp))
+                    .verticalScroll(rememberScrollState())
+                    .padding(20.dp),
         ) {
             Text(
-                text = "Estilo de Reproductor · Elegant",
+                text = stringResource(Res.string.appearance_player_style),
                 color = Color.White,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
@@ -74,28 +82,30 @@ fun ElegantSkinPickerDialog(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            val skins: List<Pair<MetroChordPlayerSkin, ImageVector>> = listOf(
-                MetroChordPlayerSkin.VINYL to MetrolistIcons.Outlined.Album,
-                MetroChordPlayerSkin.PICTURE_DISC to MetrolistIcons.Outlined.Radio,
-                MetroChordPlayerSkin.POSTER to MetrolistIcons.Outlined.Lyrics,
-                MetroChordPlayerSkin.DEFAULT to MetrolistIcons.Outlined.MusicNote,
-            )
+            val skins: List<Pair<MetroChordPlayerSkin, ImageVector>> =
+                buildList {
+                    if (includeDiscman) add(MetroChordPlayerSkin.DISCMAN to MetrolistIcons.Outlined.Album)
+                    add(MetroChordPlayerSkin.VINYL to MetrolistIcons.Outlined.Album)
+                    add(MetroChordPlayerSkin.PICTURE_DISC to MetrolistIcons.Outlined.Radio)
+                    add(MetroChordPlayerSkin.POSTER to MetrolistIcons.Outlined.Lyrics)
+                    add(MetroChordPlayerSkin.DEFAULT to MetrolistIcons.Outlined.MusicNote)
+                }
 
             skins.forEach { (skin, icon) ->
                 val selected = skin == currentSkin
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 4.dp)
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(if (selected) accentColor.copy(alpha = 0.16f) else Color.White.copy(alpha = 0.04f))
-                        .border(
-                            width = 1.dp,
-                            color = if (selected) accentColor.copy(alpha = 0.55f) else Color.Transparent,
-                            shape = RoundedCornerShape(14.dp),
-                        )
-                        .clickable { onSelectSkin(skin) }
-                        .padding(horizontal = 14.dp, vertical = 12.dp),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 4.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(if (selected) accentColor.copy(alpha = 0.16f) else Color.White.copy(alpha = 0.04f))
+                            .border(
+                                width = 1.dp,
+                                color = if (selected) accentColor.copy(alpha = 0.55f) else Color.Transparent,
+                                shape = RoundedCornerShape(14.dp),
+                            ).clickable { onSelectSkin(skin) }
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
@@ -106,7 +116,7 @@ fun ElegantSkinPickerDialog(
                     )
                     Spacer(modifier = Modifier.width(12.dp))
                     Text(
-                        text = skin.displayName,
+                        text = skin.displayName ?: stringResource(Res.string.discman_name),
                         color = Color.White,
                         fontSize = 14.5.sp,
                         fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
@@ -134,9 +144,10 @@ fun ElegantSkinPickerDialog(
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     VinylDiscFinish.entries.forEach { finish ->
@@ -147,15 +158,16 @@ fun ElegantSkinPickerDialog(
                             modifier = Modifier.clickable { onSelectFinish(finish) },
                         ) {
                             Box(
-                                modifier = Modifier
-                                    .size(40.dp)
-                                    .clip(CircleShape)
-                                    .background(previewBase)
-                                    .border(
-                                        width = if (active) 2.5.dp else 1.dp,
-                                        color = if (active) accentColor else Color.White.copy(alpha = 0.2f),
-                                        shape = CircleShape,
-                                    ),
+                                modifier =
+                                    Modifier
+                                        .size(40.dp)
+                                        .clip(CircleShape)
+                                        .background(previewBase)
+                                        .border(
+                                            width = if (active) 2.5.dp else 1.dp,
+                                            color = if (active) accentColor else Color.White.copy(alpha = 0.2f),
+                                            shape = CircleShape,
+                                        ),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 if (active) {
@@ -169,11 +181,12 @@ fun ElegantSkinPickerDialog(
                             }
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = when (finish) {
-                                    VinylDiscFinish.MATTE_BLACK -> "Mate"
-                                    VinylDiscFinish.DYNAMIC_COVER -> "Carátula"
-                                    else -> finish.displayName.substringBefore(" ")
-                                },
+                                text =
+                                    when (finish) {
+                                        VinylDiscFinish.MATTE_BLACK -> "Mate"
+                                        VinylDiscFinish.DYNAMIC_COVER -> "Carátula"
+                                        else -> finish.displayName.substringBefore(" ")
+                                    },
                                 color = if (active) accentColor else Color.White.copy(alpha = 0.62f),
                                 fontSize = 10.sp,
                                 maxLines = 1,
@@ -185,12 +198,13 @@ fun ElegantSkinPickerDialog(
 
             Spacer(modifier = Modifier.height(16.dp))
             Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(Color.White.copy(alpha = 0.10f))
-                    .clickable(onClick = onDismiss)
-                    .padding(vertical = 12.dp),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(Color.White.copy(alpha = 0.10f))
+                        .clickable(onClick = onDismiss)
+                        .padding(vertical = 12.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
